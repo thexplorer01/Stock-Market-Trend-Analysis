@@ -1,26 +1,24 @@
-# Stock Trend Analysis & Portfolio Risk Assessment 📊
+# Comparing daily returns for four tech stocks
 
-## Overview
-This project performs an exploratory data analysis (EDA) on major tech stocks (AAPL, GOOG, MSFT, AMZN) to understand price trends, volatility, and correlation over the past year.
+[Open the notebook](stock_trend_analysis.ipynb) to compare AAPL, GOOG, MSFT and AMZN. It downloads a rolling year of prices with yfinance, then uses pandas, Matplotlib and Seaborn to explore three questions.
 
-## Technologies Used
-* **Python**: Core language
-* **Pandas**: Data manipulation
-* **Yfinance**: Data scraping from Yahoo Finance
-* **Seaborn/Matplotlib**: Data visualization
+1. How do closing prices change over the same dates?
+2. Which daily returns tend to move together? The heatmap uses percentage changes, so share price alone does not determine the comparison.
+3. How quickly do Apple's 20-day and 50-day averages respond to a change?
 
-## Key Analysis Steps
-1.  **Data Extraction**: Automated fetching of historical stock data.
-2.  **Trend Analysis**: Visualized closing prices to identify bullish/bearish trends.
-3.  **Risk Analysis**: Calculated Daily Returns and plotted distributions to assess volatility.
-4.  **Correlation Matrix**: Generated a heatmap to see how closely tech stocks are correlated.
-5.Predictive Modeling: Implemented a Linear Regression algorithm using scikit-learn to forecast future stock prices with an accuracy score visualization.
+## Run locally
 
-## Key Insights
-* **Volatility**: [Write which stock had the widest curve in the histogram here, e.g., "Amazon showed the highest volatility..."]
-* **Correlation**: [Write your finding, e.g., "Google and Microsoft showed a high correlation of 0.85, indicating they move similarly."]
+From the repository root in an activated Python environment with internet access:
 
-## How to Run
-1.  Install requirements: `pip install -r requirements.txt`
-2.  Open `Stock_Analysis.ipynb` in Jupyter Notebook.
-3.  Run all cells.
+```bash
+python -m pip install -r requirements.txt notebook
+python -m notebook stock_trend_analysis.ipynb
+```
+
+Run the cells in order. Check the downloaded date range and missing rows before comparing runs. There is no frozen input file.
+
+## Reading the regression
+
+The final section pairs each Apple close with the next trading day's close. It trains a linear regression on the first 80% of pairs and holds out the last 20% in date order. The printed “accuracy” is R², a regression score. It does not count how often the direction was right.
+
+A useful next check is to compare mean absolute error against simply repeating today's close on the same dates. Record the window and data source with both results.
